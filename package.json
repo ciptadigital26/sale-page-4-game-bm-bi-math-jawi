@@ -1,0 +1,32 @@
+{
+  "name": "cipta-digital-sales-page",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sales page & mini marketplace Cipta Digital Edu Game Collection",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "seed:sql": "node scripts/generate-seed.mjs",
+    "build:github": "VITE_ROUTER=hash VITE_ALLOW_PREVIEW=false vite build --config vite.single.config.js && node scripts/inline-html.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.19",
+    "vite": "^6.4.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

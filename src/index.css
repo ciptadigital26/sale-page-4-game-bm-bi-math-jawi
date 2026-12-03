@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white text-brand-ink font-sans antialiased; }
+  h1, h2, h3, .font-display { font-family: 'Baloo 2', 'Plus Jakarta Sans', system-ui, sans-serif; }
+  :focus-visible { outline: 3px solid #FFD447; outline-offset: 2px; border-radius: 10px; }
+  section[id] { scroll-margin-top: 84px; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl font-extrabold transition-all duration-200 select-none disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-gradient-to-r from-brand-purple to-brand-blue text-white shadow-glow hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-10px_rgba(40,120,255,0.7)] active:translate-y-0; }
+  .btn-yellow { @apply btn bg-brand-yellow text-brand-ink shadow-[0_5px_0_0_#D9A900] hover:-translate-y-0.5 hover:shadow-[0_7px_0_0_#D9A900] active:translate-y-1 active:shadow-[0_1px_0_0_#D9A900]; }
+  .btn-ghost { @apply btn border-2 border-brand-purple/15 bg-white text-brand-purple hover:border-brand-purple/40 hover:bg-brand-lavender; }
+  .btn-soft { @apply btn bg-brand-lavender text-brand-purple hover:bg-[#E7DEFF]; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold; }
+  .glass { @apply border border-white/25 bg-white/10 backdrop-blur-xl; }
+  .text-gradient { @apply bg-gradient-to-r from-brand-purple via-[#4A3BE0] to-brand-blue bg-clip-text text-transparent; }
+  .card { @apply rounded-3xl border border-slate-200/70 bg-white shadow-card; }
+
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-brand-ink placeholder:text-slate-400 focus:border-brand-purple focus:outline-none focus:ring-4 focus:ring-brand-purple/10; }
+  .label { @apply mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-slate-600; }
+
+  .section-title { @apply font-display text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl; }
+  .eyebrow { @apply mb-3 inline-flex items-center gap-2 rounded-full bg-brand-lavender px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-purple; }
+}
+
+/* Animasi mikro */
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+@keyframes float-rev { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(10px) rotate(-3deg); } }
+@keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%,100% { transform: translateX(220%) skewX(-20deg); } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(.92) translateY(10px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes wiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+
+.animate-float { animation: float 5.5s ease-in-out infinite; }
+.animate-float-rev { animation: float-rev 6.5s ease-in-out infinite; }
+.animate-gradient { background-size: 220% 220%; animation: gradient-shift 12s ease infinite; }
+.animate-pop { animation: pop-in .28s cubic-bezier(.2,.9,.3,1.2) both; }
+.animate-drawer { animation: slide-in-right .28s cubic-bezier(.2,.8,.2,1) both; }
+.animate-wiggle { animation: wiggle .5s ease-in-out; }
+.shine { position: relative; overflow: hidden; }
+.shine::after { content: ''; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: shine 3.8s ease-in-out infinite; pointer-events: none; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Kotak game 3D */
+.game-box { transform: perspective(900px) rotateY(-14deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.game-box:hover { transform: perspective(900px) rotateY(-4deg) rotateX(2deg) translateY(-6px); }
+.game-box::before { content: ''; position: absolute; top: 6px; bottom: 6px; right: -10px; width: 12px; border-radius: 0 10px 10px 0; background: rgba(0,0,0,.28); transform: skewY(-35deg); transform-origin: left; }
+
+.text-stroke { text-shadow: 0 2px 0 #1E1B4B, -1.5px -1.5px 0 #1E1B4B, 1.5px -1.5px 0 #1E1B4B, -1.5px 1.5px 0 #1E1B4B, 1.5px 1.5px 0 #1E1B4B; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
