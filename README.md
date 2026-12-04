@@ -96,9 +96,9 @@ npm run seed:sql
 1. Buka `https://domain-anda/admin` dan log masuk.
 2. **Produk & Harga** → klik produk → ubah **Harga (RM)** → **Simpan**.
 3. **Combo & Promosi** untuk harga Combo:
-   - **Harga Combo Biasa**: RM59.90.
+   - **Harga Combo Biasa**: RM89.00.
    - **Harga Promosi**: RM49.90. Hidupkan suis **Harga Promosi Pengenalan** untuk memaparkan dan mengenakannya. Matikan untuk kembali ke harga biasa.
-   - "Harga asal" (RM79.60) dan "Penjimatan" (RM19.70) dikira automatik daripada harga game yang termasuk.
+   - "Harga asal" (RM156.00) dan "Penjimatan" (RM67.00) dikira automatik daripada harga game yang termasuk.
 
 Harga **sentiasa dikira semula di server** semasa checkout, jadi harga yang diubah di pelayar pelanggan tidak memberi kesan.
 

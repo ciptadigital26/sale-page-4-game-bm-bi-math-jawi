@@ -14,7 +14,7 @@ export const DEFAULT_PRODUCTS = [
     kind: 'game',
     name: 'Bahasa Melayu',
     subtitle: 'Sekolahku RP • Bahasa Melayu Adventure',
-    price: 19.9,
+    price: 39,
     levels: 30,
     description:
       'Permainan main peranan (roleplay) sekolah yang 100% bersifat pendidikan dan mengikut sukatan pelajaran Bahasa Melayu KSSR Semakan KPM. Pemain ialah murid baharu di Sekolah Ceria — untuk naik level, selesaikan MISI di tempat-tempat berbeza di sekolah.',
@@ -39,7 +39,7 @@ export const DEFAULT_PRODUCTS = [
     kind: 'game',
     name: 'Bahasa Inggeris',
     subtitle: 'Gemva English • Words of Power',
-    price: 19.9,
+    price: 39,
     levels: 30,
     description:
       '“Learn Words, Defeat Monsters, Become Word Master!” Belajar English dengan lebih menyeronokkan melalui vocabulary, spelling, grammar dan simple sentences. Dwibahasa: soalan dalam English, dengan bantuan Bahasa Melayu.',
@@ -58,7 +58,7 @@ export const DEFAULT_PRODUCTS = [
     kind: 'game',
     name: 'Matematik',
     subtitle: 'Gemva Math • Block Master',
-    price: 19.9,
+    price: 39,
     levels: 30,
     description:
       '“Jawab, Susun, Pecahkan dan Menang!” Gabungan permainan susun blok seret-dan-lepas (juga kawalan sentuh & ketik) dengan bank 360 soalan Matematik Tahun 1, 2 dan 3 yang disemak ketepatannya. Main dari Level 1 hingga Level 30 di telefon, tablet dan komputer.',
@@ -84,7 +84,7 @@ export const DEFAULT_PRODUCTS = [
     kind: 'game',
     name: 'Jawi',
     subtitle: 'Lari Jawi • Misi 30 Level',
-    price: 19.9,
+    price: 39,
     levels: 30,
     description:
       'Watak utama, seorang budak berbaju sekolah, berlari automatik ke hadapan di laluan berliku dalam dunia sekolah yang cantik — koridor sekolah, padang, kantin dan perpustakaan. Tekan Anak Panah Kiri / Kanan / Atas, atau swipe di telefon, untuk tukar lorong dan melompat sambil belajar Jawi.',
@@ -134,7 +134,7 @@ export const DEFAULT_SETTINGS = {
     subtitle: 'Lengkapkan koleksi pembelajaran anak anda dengan satu pakej istimewa!',
     label: 'Pilihan paling berbaloi untuk ibu bapa',
     includes: ['bahasa-melayu', 'bahasa-inggeris', 'matematik', 'jawi'],
-    normalPrice: 59.9,
+    normalPrice: 89,
     promoActive: false,
     promoPrice: 49.9,
     promoLabel: 'HARGA PROMOSI PENGENALAN',

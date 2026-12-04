@@ -8,7 +8,7 @@ import { ART_OPTIONS, THEME_OPTIONS } from '../../lib/themes.js';
 import { formatRM } from '../../../shared/pricing.js';
 
 const blank = (sort) => ({
-  id: '', kind: 'game', name: '', subtitle: '', price: 19.9, levels: 30, description: '', features: ['30 Level'],
+  id: '', kind: 'game', name: '', subtitle: '', price: 39, levels: 30, description: '', features: ['30 Level'],
   image_url: '', art: 'generic', theme: 'purple', button_text: '', demo_url: '', demo_enabled: true, active: false,
   sort_order: sort, game_url: ''
 });

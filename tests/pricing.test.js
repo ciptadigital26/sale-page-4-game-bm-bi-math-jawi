@@ -8,29 +8,29 @@ const combo = DEFAULT_SETTINGS.combo;
 
 test('harga Combo mengikut spesifikasi', () => {
   const p = getComboPricing(combo, products);
-  assert.equal(p.original, 79.6);
-  assert.equal(p.price, 59.9);
-  assert.equal(p.savings, 19.7);
+  assert.equal(p.original, 156);
+  assert.equal(p.price, 89);
+  assert.equal(p.savings, 67);
   assert.equal(p.gameCount, 5);
   assert.equal(p.totalLevels, 150);
 });
 
 test('harga promosi hanya apabila diaktifkan', () => {
   assert.equal(getComboPricing({ ...combo, promoActive: true }, products).price, 49.9);
-  assert.equal(getComboPricing({ ...combo, promoActive: false }, products).price, 59.9);
+  assert.equal(getComboPricing({ ...combo, promoActive: false }, products).price, 89);
 });
 
 test('Combo + game yang sudah termasuk tidak dicaj dua kali', () => {
   const r = buildOrderLines({ productIds: ['matematik', 'jawi'], combo: true }, products, combo);
   assert.equal(r.ok, true);
   assert.equal(r.lines.length, 1);
-  assert.equal(r.totalCents, 5990);
+  assert.equal(r.totalCents, 8900);
   assert.deepEqual(r.lines[0].productIds.sort(), ['bahasa-inggeris', 'bahasa-melayu', 'haiwan-manjali', 'jawi', 'matematik']);
 });
 
 test('game individu hanya memberi akses kepada game itu', () => {
   const r = buildOrderLines({ productIds: ['bahasa-melayu'], combo: false }, products, combo);
-  assert.equal(r.totalCents, 1990);
+  assert.equal(r.totalCents, 3900);
   assert.deepEqual(r.lines[0].productIds, ['bahasa-melayu']);
 });
 
@@ -45,7 +45,7 @@ test('produk bonus/tidak aktif/tidak wujud ditolak', () => {
 
 test('jumlah tanpa ralat titik terapung', () => {
   const r = buildOrderLines({ productIds: ['bahasa-melayu', 'bahasa-inggeris', 'matematik'] }, products, combo);
-  assert.equal(r.totalCents, 5970);
+  assert.equal(r.totalCents, 11700);
 });
 
 test('validasi pelanggan & telefon', () => {
