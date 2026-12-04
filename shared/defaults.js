@@ -265,19 +265,19 @@ export const DEFAULT_TESTIMONIALS = [
     image_url: 'testimoni/t2.jpg'
   },
   {
-    id: 'testi-3',
-    name: 'Ustazah',
-    role: 'Telegram • Cabaran Sorof SPM Tingkatan 5',
+    id: 'testi-5',
+    name: 'Ibu Bapa',
+    role: 'WhatsApp • Game Matematik Block Master',
     rating: 5,
-    review: 'Assalamualaikum.. Jazakallah',
-    image_url: 'testimoni/t3.jpg'
+    review: 'bijok ah aktiviti soalan dia.. kna mikir jgk.. xleh tembok 👍👍👍 berbaloi pada wi main game je..boleh jgk blajo sambil2 👍👍👍👍 duk ralit nk main blok plop tu..haha',
+    image_url: 'testimoni/t5.jpg'
   },
   {
-    id: 'testi-4',
-    name: 'Guru',
-    role: 'Telegram • Modul Bahasa Arab SPM',
+    id: 'testi-6',
+    name: 'Ibu Bapa',
+    role: 'WhatsApp • Game Matematik Block Master',
     rating: 5,
-    review: 'T.kasih … Sama-sama...Hebat panitia depa',
-    image_url: 'testimoni/t4.jpg'
+    review: 'baru level 5.. nerap terus',
+    image_url: 'testimoni/t6.jpg'
   }
 ].map((t, i) => ({ consent: true, active: true, sort_order: i + 1, ...t }));

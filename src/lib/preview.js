@@ -7,7 +7,7 @@ import {
   DEFAULT_PRODUCTS, DEFAULT_PRODUCT_LINKS, DEFAULT_SETTINGS, DEFAULT_FAQS, DEFAULT_TESTIMONIALS
 } from '../../shared/defaults.js';
 
-const KEY = 'cd_preview_v2';
+const KEY = 'cd_preview_v3';
 export const previewAllowed = import.meta.env.DEV || import.meta.env.VITE_ALLOW_PREVIEW === 'true';
 
 const fresh = () => ({
